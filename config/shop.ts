@@ -10,7 +10,7 @@ export const shop = {
     { days: 'Monday – Saturday', time: '9:00 AM – 8:00 PM' },
     { days: 'Sunday', time: '10:00 AM – 6:00 PM' },
   ],
-  mapsLink: 'https://maps.google.com/?q=Jaffna+Sri+Lanka',
+  mapsLink: 'https://share.google/6iS3hTxa5vqG8C7Gr',
   reviewLink: 'https://g.page/r/REPLACE_WITH_YOUR_GOOGLE_REVIEW_LINK/review',
   instagram: 'https://www.instagram.com/coolercity_uoj/',
   facebook: 'https://www.facebook.com/',
