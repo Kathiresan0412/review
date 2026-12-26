@@ -25,6 +25,7 @@ export default function Home() {
         <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-ice px-4 py-2 text-xs font-extrabold uppercase tracking-widest text-ocean">✦ Ice cream · Tea · Good times</div>
         <h1 className="max-w-xl text-4xl font-black leading-[1.04] tracking-tight text-deep sm:text-6xl">{t.visit}<span className="mt-1 block text-ocean">{t.brand}</span></h1>
         <p className="mt-4 max-w-lg text-base leading-7 text-slate-600 sm:mt-5 sm:text-lg">{t.lead}</p>
+        <a href={shop.reviewLink} target="_blank" rel="noreferrer" className="mt-3 inline-flex min-h-11 items-center gap-2 font-bold text-deep" aria-label={`Google rating ${shop.rating}`}><span aria-hidden="true">⭐</span>{shop.rating} on Google</a>
         <div className="mt-6 flex w-fit gap-1 rounded-2xl border border-sky-100 bg-white p-1.5 shadow-sm" aria-label="Choose language">
           <button onClick={()=>setLang('en')} aria-pressed={lang==='en'} className={`min-h-11 rounded-xl px-4 text-sm font-bold ${lang==='en'?'bg-deep text-white':'text-slate-600'}`}>English</button>
           <button onClick={()=>setLang('ta')} aria-pressed={lang==='ta'} className={`min-h-11 rounded-xl px-4 text-sm font-bold ${lang==='ta'?'bg-deep text-white':'text-slate-600'}`}>தமிழ்</button>
