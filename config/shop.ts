@@ -16,13 +16,13 @@ export const shop = {
   facebook: 'https://www.facebook.com/',
   tagline: 'Beat the heat. Find your cool.',
   products: [
-    { name: 'Air conditioners', detail: 'Cooling comfort for every room', emoji: '❄️' },
-    { name: 'Refrigerators', detail: 'Freshness that lasts', emoji: '🧊' },
-    { name: 'Fans & appliances', detail: 'Everyday essentials, all in one place', emoji: '🌀' },
+    { name: 'Ice cream', detail: 'A little scoop of something sweet and happy.', emoji: '🍦' },
+    { name: 'Tea & cool drinks', detail: 'Refresh, relax and enjoy a little break.', emoji: '🧋' },
+    { name: 'Good times together', detail: 'A cheerful spot to make memories in Jaffna.', emoji: '💙' },
   ],
   offers: [
-    { title: 'Summer cool deals', detail: 'Ask in store about this week’s special prices.', tag: 'THIS WEEK' },
-    { title: 'Cooler home, happier days', detail: 'Visit us to explore available appliance offers.', tag: 'IN STORE' },
+    { title: 'Your next favourite flavour', detail: 'Drop in and discover something delicious at Cooler City.', tag: 'COME TRY' },
+    { title: 'Make it a happy break', detail: 'Bring your favourite people and enjoy a cool treat together.', tag: 'IN STORE' },
   ],
 };
 

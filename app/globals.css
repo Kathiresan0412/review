@@ -8,4 +8,16 @@ html { scroll-behavior: smooth; }
 body { margin: 0; background: #f7fbfe; color: #10354b; font-family: Arial, Helvetica, sans-serif; }
 button, a { -webkit-tap-highlight-color: transparent; }
 .container { width: min(1120px, calc(100% - 36px)); margin-inline: auto; }
-.placeholder-photo { background: linear-gradient(135deg,#bcecff 0%,#e6f8ff 45%,#8bd3f1 100%); }
+.hero-image { position: relative; aspect-ratio: 1.2; overflow: hidden; border: 6px solid white; border-radius: 1.75rem; background: #d8f5fc; box-shadow: 0 18px 50px rgb(16 53 75 / 14%); }
+.quick-link { display: flex; min-height: 64px; align-items: center; justify-content: center; gap: 12px; border-radius: 1rem; padding: 12px 16px; text-align: center; font-size: 1rem; font-weight: 800; color: white; box-shadow: 0 8px 22px rgb(16 53 75 / 10%); transition: transform .18s ease; }
+.quick-link:hover { transform: translateY(-2px); }
+.menu-card { border: 1px solid #d9eff7; border-radius: 1.5rem; background: white; padding: 1.5rem; box-shadow: 0 5px 18px rgb(16 53 75 / 4%); }
+.section-kicker { color: #0788ad; font-size: .75rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+.section-title { margin-top: .5rem; margin-bottom: 1.5rem; color: #10354b; font-size: clamp(1.65rem, 5vw, 2rem); font-weight: 900; line-height: 1.15; }
+.gallery-card { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 1.5rem; background: #dff5fa; }
+.gallery-card img { height: 100%; width: 100%; object-fit: cover; transition: transform .35s ease; }
+.gallery-card:hover img { transform: scale(1.035); }
+.gallery-card figcaption { position: absolute; right: 0; bottom: 0; left: 0; padding: 2.5rem 1rem 1rem; color: white; font-weight: 800; background: linear-gradient(transparent, rgb(5 31 48 / 75%)); }
+.touch-button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; border-radius: .8rem; padding: .7rem 1rem; font-weight: 800; }
+@media (max-width: 640px) { .container { width: min(100% - 28px, 1120px); } .hero-image { aspect-ratio: 1.04; border-width: 4px; border-radius: 1.35rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
