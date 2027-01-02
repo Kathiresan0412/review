@@ -4,12 +4,14 @@
     {
       "id": "t-jathusan",
       "name": "T. Jathusan",
+      "email": "thuraijathusan@email.com",
       "hourlyRate": 200.0,
       "bonus": 0.0
     },
     {
-      "id": "vitthushan",
-      "name": "Vitthushan",
+      "id": "vitthushana",
+      "name": "Vitthushana",
+      "email": "hberaker@gmail.com",
       "hourlyRate": 200.0,
       "bonus": 0.0
     },
@@ -289,7 +291,7 @@
     },
     {
       "date": "2026-12-01",
-      "employeeId": "vitthushan",
+      "employeeId": "vitthushana",
       "checkIn": "09:00",
       "checkOut": "18:00",
       "leave": false,
@@ -297,7 +299,7 @@
     },
     {
       "date": "2026-12-02",
-      "employeeId": "vitthushan",
+      "employeeId": "vitthushana",
       "checkIn": "14:00",
       "checkOut": "23:00",
       "leave": false,
@@ -305,7 +307,7 @@
     },
     {
       "date": "2026-12-03",
-      "employeeId": "vitthushan",
+      "employeeId": "vitthushana",
       "checkIn": "09:00",
       "checkOut": "18:00",
       "leave": false,
@@ -313,7 +315,7 @@
     },
     {
       "date": "2026-12-04",
-      "employeeId": "vitthushan",
+      "employeeId": "vitthushana",
       "checkIn": "14:00",
       "checkOut": "23:00",
       "leave": false,
@@ -321,7 +323,7 @@
     },
     {
       "date": "2026-12-05",
-      "employeeId": "vitthushan",
+      "employeeId": "vitthushana",
       "checkIn": "09:00",
       "checkOut": "16:00",
       "leave": false,
@@ -329,7 +331,7 @@
     },
     {
       "date": "2026-12-06",
-      "employeeId": "vitthushan",
+      "employeeId": "vitthushana",
       "checkIn": "",
       "checkOut": "",
       "leave": true,
@@ -337,7 +339,7 @@
     },
     {
       "date": "2026-12-07",
-      "employeeId": "vitthushan",
+      "employeeId": "vitthushana",
       "checkIn": "09:00",
       "checkOut": "18:00",
       "leave": false,
@@ -345,7 +347,7 @@
     },
     {
       "date": "2026-12-08",
-      "employeeId": "vitthushan",
+      "employeeId": "vitthushana",
       "checkIn": "14:00",
       "checkOut": "23:00",
       "leave": false,
@@ -353,7 +355,7 @@
     },
     {
       "date": "2026-12-09",
-      "employeeId": "vitthushan",
+      "employeeId": "vitthushana",
       "checkIn": "14:00",
       "checkOut": "23:00",
       "leave": false,
@@ -361,7 +363,7 @@
     },
     {
       "date": "2026-12-10",
-      "employeeId": "vitthushan",
+      "employeeId": "vitthushana",
       "checkIn": "09:00",
       "checkOut": "18:00",
       "leave": false,
@@ -369,7 +371,7 @@
     },
     {
       "date": "2026-12-11",
-      "employeeId": "vitthushan",
+      "employeeId": "vitthushana",
       "checkIn": "09:00",
       "checkOut": "18:00",
       "leave": false,
@@ -377,7 +379,7 @@
     },
     {
       "date": "2026-12-12",
-      "employeeId": "vitthushan",
+      "employeeId": "vitthushana",
       "checkIn": "09:00",
       "checkOut": "16:00",
       "leave": false,
@@ -385,7 +387,7 @@
     },
     {
       "date": "2026-12-13",
-      "employeeId": "vitthushan",
+      "employeeId": "vitthushana",
       "checkIn": "",
       "checkOut": "",
       "leave": true,
@@ -393,7 +395,7 @@
     },
     {
       "date": "2026-12-14",
-      "employeeId": "vitthushan",
+      "employeeId": "vitthushana",
       "checkIn": "",
       "checkOut": "",
       "leave": true,
@@ -401,7 +403,7 @@
     },
     {
       "date": "2026-12-15",
-      "employeeId": "vitthushan",
+      "employeeId": "vitthushana",
       "checkIn": "15:45",
       "checkOut": "23:00",
       "leave": false,
@@ -409,7 +411,7 @@
     },
     {
       "date": "2026-12-16",
-      "employeeId": "vitthushan",
+      "employeeId": "vitthushana",
       "checkIn": "14:00",
       "checkOut": "23:00",
       "leave": false,
@@ -417,7 +419,7 @@
     },
     {
       "date": "2026-12-17",
-      "employeeId": "vitthushan",
+      "employeeId": "vitthushana",
       "checkIn": "08:40",
       "checkOut": "20:00",
       "leave": false,
@@ -425,7 +427,7 @@
     },
     {
       "date": "2026-12-18",
-      "employeeId": "vitthushan",
+      "employeeId": "vitthushana",
       "checkIn": "09:00",
       "checkOut": "21:00",
       "leave": false,
@@ -433,7 +435,7 @@
     },
     {
       "date": "2026-12-19",
-      "employeeId": "vitthushan",
+      "employeeId": "vitthushana",
       "checkIn": "09:00",
       "checkOut": "18:00",
       "leave": false,
@@ -441,7 +443,7 @@
     },
     {
       "date": "2026-12-20",
-      "employeeId": "vitthushan",
+      "employeeId": "vitthushana",
       "checkIn": "09:00",
       "checkOut": "18:00",
       "leave": false,
@@ -449,7 +451,7 @@
     },
     {
       "date": "2026-12-21",
-      "employeeId": "vitthushan",
+      "employeeId": "vitthushana",
       "checkIn": "09:20",
       "checkOut": "18:00",
       "leave": false,
@@ -457,7 +459,7 @@
     },
     {
       "date": "2026-12-22",
-      "employeeId": "vitthushan",
+      "employeeId": "vitthushana",
       "checkIn": "09:00",
       "checkOut": "18:00",
       "leave": false,
@@ -465,7 +467,7 @@
     },
     {
       "date": "2026-12-23",
-      "employeeId": "vitthushan",
+      "employeeId": "vitthushana",
       "checkIn": "16:00",
       "checkOut": "23:00",
       "leave": false,
@@ -473,7 +475,7 @@
     },
     {
       "date": "2026-12-24",
-      "employeeId": "vitthushan",
+      "employeeId": "vitthushana",
       "checkIn": "15:40",
       "checkOut": "23:00",
       "leave": false,
@@ -481,7 +483,7 @@
     },
     {
       "date": "2026-12-25",
-      "employeeId": "vitthushan",
+      "employeeId": "vitthushana",
       "checkIn": "09:00",
       "checkOut": "18:00",
       "leave": false,
@@ -489,7 +491,7 @@
     },
     {
       "date": "2026-12-26",
-      "employeeId": "vitthushan",
+      "employeeId": "vitthushana",
       "checkIn": "09:00",
       "checkOut": "15:00",
       "leave": false,
@@ -497,7 +499,7 @@
     },
     {
       "date": "2026-12-27",
-      "employeeId": "vitthushan",
+      "employeeId": "vitthushana",
       "checkIn": "",
       "checkOut": "",
       "leave": true,
@@ -505,7 +507,7 @@
     },
     {
       "date": "2026-12-28",
-      "employeeId": "vitthushan",
+      "employeeId": "vitthushana",
       "checkIn": "09:00",
       "checkOut": "18:00",
       "leave": false,
@@ -513,7 +515,7 @@
     },
     {
       "date": "2026-12-29",
-      "employeeId": "vitthushan",
+      "employeeId": "vitthushana",
       "checkIn": "14:00",
       "checkOut": "22:50",
       "leave": false,
@@ -521,7 +523,7 @@
     },
     {
       "date": "2026-12-30",
-      "employeeId": "vitthushan",
+      "employeeId": "vitthushana",
       "checkIn": "14:00",
       "checkOut": "20:00",
       "leave": false,
@@ -529,7 +531,7 @@
     },
     {
       "date": "2026-12-31",
-      "employeeId": "vitthushan",
+      "employeeId": "vitthushana",
       "checkIn": "09:00",
       "checkOut": "18:00",
       "leave": false,
