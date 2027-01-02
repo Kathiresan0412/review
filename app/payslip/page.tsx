@@ -1,11 +1,20 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import decemberPayroll from '../../december.json';
 
 type Employee = { id: string; name: string; rate: number; bonus: number; email?: string; }
 type Shift = { in: string; out: string; leave?: boolean; overtimeApproved?: boolean; }
 type Attendance = Record<string, Record<string, Record<string, Shift>>>;
 type ScanRow = { employee: string; date: string; checkIn: string; checkOut: string; leave: boolean; confidence: 'high' | 'medium' | 'low'; note: string };
+
+const initialEmployees: Employee[] = decemberPayroll.employees.map((person) => ({ id: person.id, name: person.name, rate: person.hourlyRate, bonus: person.bonus }));
+const initialAttendance: Attendance = decemberPayroll.attendance.reduce<Attendance>((result, record) => {
+  const period = record.date.slice(0, 7);
+  result[period] = { ...result[period], [record.employeeId]: { ...result[period]?.[record.employeeId], [record.date]: { in: record.checkIn, out: record.checkOut, leave: record.leave, overtimeApproved: record.overtimeApproved } } };
+  return result;
+}, {});
+const initialMonth = decemberPayroll.attendance[0]?.date.slice(0, 7) || new Date().toISOString().slice(0, 7);
 
 const pad = (n: number) => String(n).padStart(2, '0');
 const hoursBetween = (start: string, end: string) => {
@@ -17,10 +26,10 @@ const hoursBetween = (start: string, end: string) => {
 const money = (amount: number) => `Rs ${Math.round(amount).toLocaleString('en-LK')}`;
 
 export default function PayslipPage() {
-  const [month, setMonth] = useState(() => new Date().toISOString().slice(0, 7));
-  const [employees, setEmployees] = useState<Employee[]>([]);
-  const [attendance, setAttendance] = useState<Attendance>({});
-  const [selected, setSelected] = useState('');
+  const [month, setMonth] = useState(initialMonth);
+  const [employees, setEmployees] = useState<Employee[]>(initialEmployees);
+  const [attendance, setAttendance] = useState<Attendance>(initialAttendance);
+  const [selected, setSelected] = useState(initialEmployees[0]?.id || '');
   const [notice, setNotice] = useState('');
   const [sendingEmail, setSendingEmail] = useState(false);
   const [newName, setNewName] = useState('');
@@ -94,25 +103,6 @@ export default function PayslipPage() {
     const blob = new Blob([lines.map((line) => line.map((cell) => `"${String(cell).replaceAll('"', '""')}"`).join(',')).join('\n')], { type: 'text/csv;charset=utf-8' });
     const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `payslip-${month}-${employee.id}.csv`; a.click(); URL.revokeObjectURL(url);
   }
-  async function loadSavedPayroll() {
-    const pin = accessPin || window.prompt('Enter the payroll PIN to load saved attendance:');
-    if (!pin) return;
-    try {
-      const response = await fetch('/api/payslip/data', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'load', month, pin }) });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || 'Could not load saved attendance.');
-      const records = Array.isArray(result.records) ? result.records as Array<{ employee: Employee; shifts: Record<string, Shift> }> : [];
-      setEmployees((prev) => {
-        const merged = new Map(prev.map((person) => [person.id, person]));
-        for (const record of records) if (record.employee?.id && record.employee.name) merged.set(record.employee.id, { ...merged.get(record.employee.id), ...record.employee });
-        return [...merged.values()];
-      });
-      setAttendance((prev) => ({ ...prev, [month]: { ...prev[month], ...Object.fromEntries(records.filter((record) => record.employee?.id).map((record) => [record.employee.id, record.shifts || {}])) } }));
-      if (records[0]?.employee?.id) setSelected(records[0].employee.id);
-      setAccessPin(pin); setNotice(`Loaded ${records.length} saved employee record${records.length === 1 ? '' : 's'} for ${month}.`);
-    } catch (error) { setNotice(error instanceof Error ? error.message : 'Could not load saved attendance.'); }
-    window.setTimeout(() => setNotice(''), 4500);
-  }
   async function saveEmployeeAttendance(person: Employee = employee) {
     if (!person) return;
     const pin = accessPin || window.prompt(`Enter the payroll PIN to save ${person.name}’s attendance:`);
@@ -170,6 +160,12 @@ export default function PayslipPage() {
     const id = `${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${Date.now()}`;
     setEmployees((prev) => [...prev, { id, name, rate: 0, bonus: 0 }]); setSelected(id); setNewName('');
   }
+  function clearAll() {
+    if (!window.confirm('Clear all employees and attendance currently on this page?')) return;
+    setEmployees([]); setAttendance({}); setSelected(''); setNewName(''); setScanRows([]); setAccessPin('');
+    setNotice('All employees and attendance cleared.');
+    window.setTimeout(() => setNotice(''), 3200);
+  }
   async function importEmployees(file: File | undefined) {
     if (!file) return;
     try {
@@ -189,7 +185,34 @@ export default function PayslipPage() {
         return [{ id, name, email, rate: numeric(record.hourlyRate ?? record.hourly_rate ?? record.rate, existing?.rate || 0), bonus: numeric(record.bonus, existing?.bonus || 0) }];
       });
       if (!imported.length) throw new Error('No employee records with a name were found.');
+      const attendanceRecords = Array.isArray(parsed) ? [] : parsed?.attendance || parsed?.attendanceRows || [];
+      if (!Array.isArray(attendanceRecords)) throw new Error('Attendance must be an array of dated records.');
+      const employeeByName = new Map(imported.map((person) => [person.name.trim().toLowerCase(), person]));
+      const employeeById = new Map(imported.map((person) => [person.id, person]));
+      const attendanceRows = attendanceRecords.flatMap((item: unknown) => {
+        if (!item || typeof item !== 'object') return [];
+        const record = item as Record<string, unknown>;
+        const date = String(record.date ?? '').trim();
+        const name = String(record.employeeName ?? record.employee ?? record.name ?? '').trim();
+        const person = (record.employeeId ? employeeById.get(String(record.employeeId)) : undefined) || employeeByName.get(name.toLowerCase());
+        if (!person || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return [];
+        const truthy = (value: unknown) => value === true || ['true', 'yes', '1', 'leave'].includes(String(value ?? '').trim().toLowerCase());
+        return [{ person, date, in: String(record.checkIn ?? record.in ?? ''), out: String(record.checkOut ?? record.out ?? ''), leave: truthy(record.leave), overtimeApproved: truthy(record.overtimeApproved ?? record.approved) }];
+      });
       setEmployees(imported); setSelected(imported[0].id); setNotice(`Imported ${imported.length} employee${imported.length === 1 ? '' : 's'} from JSON.`);
+      if (attendanceRows.length) {
+        setAttendance((prev) => {
+          const next = { ...prev };
+          for (const row of attendanceRows) {
+            const period = row.date.slice(0, 7);
+            next[period] = { ...next[period], [row.person.id]: { ...next[period]?.[row.person.id], [row.date]: { in: row.leave ? '' : row.in, out: row.leave ? '' : row.out, leave: row.leave, overtimeApproved: row.overtimeApproved } } };
+          }
+          return next;
+        });
+        const periods = [...new Set(attendanceRows.map((row) => row.date.slice(0, 7)))];
+        if (periods.length === 1) setMonth(periods[0]);
+        setNotice(`Imported ${imported.length} employees and ${attendanceRows.length} editable attendance rows from JSON.`);
+      }
       window.setTimeout(() => setNotice(''), 3200);
     } catch (error) {
       setNotice(error instanceof Error ? `Could not import JSON: ${error.message}` : 'Could not import this JSON file.');
@@ -215,24 +238,27 @@ export default function PayslipPage() {
     if (row.some(Boolean)) records.push(row);
     return records;
   }
-  async function importAttendanceCsv(file: File | undefined) {
-    if (!file) return;
+  async function importAttendanceCsv(selectedFiles: FileList | File[] | undefined) {
+    const files = selectedFiles ? Array.from(selectedFiles) : [];
+    if (!files.length) return;
     try {
-      const records = parseCsv(await file.text());
-      if (records.length < 2) throw new Error('The CSV has no attendance rows.');
-      const headers = records[0].map((header) => header.replace(/^\uFEFF/, '').trim().toLowerCase());
-      const col = (...names: string[]) => headers.findIndex((header) => names.includes(header));
-      const dateCol = col('date'); const nameCol = col('employee', 'name');
-      const inCol = col('check in', 'check-in', 'in'); const outCol = col('check out', 'check-out', 'out');
-      const leaveCol = col('leave', 'on leave'); const approvedCol = col('approved ot hours', 'approved overtime');
-      const rateCol = col('hourly rate (lkr)', 'hourly rate', 'rate'); const bonusCol = col('bonus (lkr)', 'bonus');
-      if ([dateCol, nameCol, inCol, outCol].some((index) => index < 0)) throw new Error('Required columns: Date, Employee, Check in, and Check out.');
-      const importedRows = records.slice(1).map((cells) => ({
-        date: cells[dateCol] || '', name: cells[nameCol] || '', checkIn: cells[inCol] || '', checkOut: cells[outCol] || '',
-        leave: leaveCol >= 0 && ['true', 'yes', '1', 'leave'].includes((cells[leaveCol] || '').trim().toLowerCase()),
-        approved: approvedCol >= 0 && Number(cells[approvedCol]) > 0,
-        rate: rateCol >= 0 ? Number(cells[rateCol]) : NaN, bonus: bonusCol >= 0 ? Number(cells[bonusCol]) : NaN,
-      })).filter((record) => /^\d{4}-\d{2}-\d{2}$/.test(record.date) && record.name && record.name.toLowerCase() !== 'total');
+      const importedRows = (await Promise.all(files.map(async (file) => {
+        const records = parseCsv(await file.text());
+        if (records.length < 2) throw new Error(`${file.name}: the CSV has no attendance rows.`);
+        const headers = records[0].map((header) => header.replace(/^\uFEFF/, '').trim().toLowerCase());
+        const col = (...names: string[]) => headers.findIndex((header) => names.includes(header));
+        const dateCol = col('date'); const nameCol = col('employee', 'name');
+        const inCol = col('check in', 'check-in', 'in'); const outCol = col('check out', 'check-out', 'out');
+        const leaveCol = col('leave', 'on leave'); const approvedCol = col('approved ot hours', 'approved overtime');
+        const rateCol = col('hourly rate (lkr)', 'hourly rate', 'rate'); const bonusCol = col('bonus (lkr)', 'bonus');
+        if ([dateCol, nameCol, inCol, outCol].some((index) => index < 0)) throw new Error(`${file.name}: required columns are Date, Employee, Check in, and Check out.`);
+        return records.slice(1).map((cells) => ({
+          date: cells[dateCol] || '', name: cells[nameCol] || '', checkIn: cells[inCol] || '', checkOut: cells[outCol] || '',
+          leave: leaveCol >= 0 && ['true', 'yes', '1', 'leave'].includes((cells[leaveCol] || '').trim().toLowerCase()),
+          approved: approvedCol >= 0 && Number(cells[approvedCol]) > 0,
+          rate: rateCol >= 0 ? Number(cells[rateCol]) : NaN, bonus: bonusCol >= 0 ? Number(cells[bonusCol]) : NaN,
+        })).filter((record) => /^\d{4}-\d{2}-\d{2}$/.test(record.date) && record.name && record.name.toLowerCase() !== 'total');
+      }))).flat();
       if (!importedRows.length) throw new Error('No dated employee attendance rows were found.');
       const employeeByName = new Map(employees.map((entry) => [entry.name.trim().toLowerCase(), entry]));
       const matched = new Map<string, typeof employees[number]>();
@@ -265,7 +291,7 @@ export default function PayslipPage() {
       if (periods.length === 1) setMonth(periods[0]);
       const firstPerson = matched.values().next().value;
       if (firstPerson) setSelected(firstPerson.id);
-      setNotice(`Imported ${importedRows.length} attendance row${importedRows.length === 1 ? '' : 's'} for ${matched.size} employee${matched.size === 1 ? '' : 's'} from CSV.`);
+      setNotice(`Imported ${importedRows.length} attendance row${importedRows.length === 1 ? '' : 's'} for ${matched.size} employee${matched.size === 1 ? '' : 's'} from ${files.length} CSV file${files.length === 1 ? '' : 's'}.`);
       window.setTimeout(() => setNotice(''), 4200);
     } catch (error) {
       setNotice(error instanceof Error ? `Could not import CSV: ${error.message}` : 'Could not import this CSV file.');
@@ -285,7 +311,7 @@ export default function PayslipPage() {
         <p className="reference-note">The uploaded images are read for attendance and are not saved as photos. Review detected rows before importing them.</p>
         {scanRows.length > 0 && <div className="attendance-table-wrap scan-review"><div className="section-head"><div><p className="payroll-kicker">Review before import</p><h2>{scanRows.length} detected rows</h2><p>Check uncertain handwriting and correct each field before applying the rows.</p></div><button className="primary-button" onClick={importReviewedScan}>Import reviewed rows</button></div><table className="attendance-table"><thead><tr><th>Employee</th><th>Date</th><th>Check in</th><th>Check out</th><th>Leave</th><th>Confidence</th></tr></thead><tbody>{scanRows.map((row, index) => <tr key={`${row.date}-${row.employee}-${index}`}><td><input aria-label={`Detected employee ${index + 1}`} value={row.employee} onChange={(e) => updateScanRow(index, 'employee', e.target.value)} /></td><td><input aria-label={`Detected date ${index + 1}`} type="date" value={row.date} onChange={(e) => updateScanRow(index, 'date', e.target.value)} /></td><td><input aria-label={`Detected check in ${index + 1}`} type="time" value={row.checkIn} disabled={row.leave} onChange={(e) => updateScanRow(index, 'checkIn', e.target.value)} /></td><td><input aria-label={`Detected check out ${index + 1}`} type="time" value={row.checkOut} disabled={row.leave} onChange={(e) => updateScanRow(index, 'checkOut', e.target.value)} /></td><td><input aria-label={`Detected leave ${index + 1}`} type="checkbox" checked={row.leave} onChange={(e) => updateScanRow(index, 'leave', e.target.checked)} /></td><td title={row.note}>{row.confidence}{row.note ? ` · ${row.note}` : ''}</td></tr>)}</tbody></table></div>}
       </section>
-      <section className="payroll-panel staff-panel"><div className="staff-title"><div><p className="payroll-kicker">Step 1</p><h2>Choose employee</h2></div><div className="staff-tools"><button className="secondary-button" onClick={loadSavedPayroll}>↻ <span>Load saved payroll</span></button><label className="import-employees">⇧ <span>Import attendance CSV</span><input type="file" accept=".csv,text/csv" onChange={(e) => { void importAttendanceCsv(e.currentTarget.files?.[0]); e.currentTarget.value = ''; }} /></label><label className="import-employees">⇧ <span>Import employee JSON</span><input type="file" accept=".json,application/json" onChange={(e) => { void importEmployees(e.currentTarget.files?.[0]); e.currentTarget.value = ''; }} /></label><span className="step-badge">01 / 03</span></div></div><div className="staff-grid">{employees.map((e) => <div key={e.id} role="button" tabIndex={0} className={`staff-card ${selected === e.id ? 'active' : ''}`} onClick={() => setSelected(e.id)} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') setSelected(e.id); }}><span className="avatar">{e.name.split(/\s+/).map((x) => x[0]).join('').slice(0, 2)}</span><span className="staff-name">{e.name}<small>{e.email || (e.rate ? `${money(e.rate)} / hour` : 'Set hourly rate')}</small></span><button className="employee-save" disabled={savingEmployee} onClick={(event) => { event.stopPropagation(); void saveEmployeeAttendance(e); }}>Save</button></div>)}<div className="add-staff"><input aria-label="New employee name" placeholder="Add employee name" value={newName} onChange={(e) => setNewName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && addEmployee()} /><button onClick={addEmployee}>+ Add</button></div></div></section>
+      <section className="payroll-panel staff-panel"><div className="staff-title"><div><p className="payroll-kicker">Step 1</p><h2>Choose employee</h2></div><div className="staff-tools"><button className="clear-all-button" onClick={clearAll}>Clear all</button><label className="import-employees">⇧ <span>Import attendance CSV</span><input type="file" accept=".csv,text/csv" multiple onChange={(e) => { void importAttendanceCsv(e.currentTarget.files || undefined); e.currentTarget.value = ''; }} /></label><label className="import-employees">⇧ <span>Import payroll JSON</span><input type="file" accept=".json,application/json" onChange={(e) => { void importEmployees(e.currentTarget.files?.[0]); e.currentTarget.value = ''; }} /></label><span className="step-badge">01 / 03</span></div></div><div className="staff-grid">{employees.map((e) => <div key={e.id} role="button" tabIndex={0} className={`staff-card ${selected === e.id ? 'active' : ''}`} onClick={() => setSelected(e.id)} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') setSelected(e.id); }}><span className="avatar">{e.name.split(/\s+/).map((x) => x[0]).join('').slice(0, 2)}</span><span className="staff-name">{e.name}<small>{e.email || (e.rate ? `${money(e.rate)} / hour` : 'Set hourly rate')}</small></span><button className="employee-save" disabled={savingEmployee} onClick={(event) => { event.stopPropagation(); void saveEmployeeAttendance(e); }}>Save</button></div>)}<div className="add-staff"><input aria-label="New employee name" placeholder="Add employee name" value={newName} onChange={(e) => setNewName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && addEmployee()} /><button onClick={addEmployee}>+ Add</button></div></div></section>
       {employee && <>
         <section className="summary-grid"><article className="summary-card"><span className="summary-icon blue">◷</span><small>Hours worked</small><strong>{worked.toFixed(1)} <em>hrs</em></strong><span>{present} days present · {leaveDays} leave</span></article><article className="summary-card"><span className="summary-icon amber">↗</span><small>Overtime eligible</small><strong>{overtime.toFixed(1)} <em>hrs</em></strong><span>{approvedOvertime.toFixed(1)} hrs approved</span></article><article className="summary-card net-card"><span className="summary-icon green">Rs</span><small>Estimated pay</small><strong>{money(pay)}</strong><span>Includes approved OT premium</span></article></section>
         <section className="payroll-panel attendance-panel"><div className="section-head"><div><p className="payroll-kicker">Step 2</p><h2>Attendance details <span className="editable-tag">✎ Editable</span></h2><p>Enter check in and check out. Overnight shifts are supported.</p></div><div className="rate-fields"><label>Hourly rate <span>LKR</span><input type="number" min="0" value={employee.rate || ''} placeholder="0" onChange={(e) => updateEmployee('rate', e.target.value)} /></label><label>Bonus <span>LKR</span><input type="number" min="0" value={employee.bonus || ''} placeholder="0" onChange={(e) => updateEmployee('bonus', e.target.value)} /></label><label className="email-rate-field">Employee email<input type="email" value={employee.email || ''} placeholder="name@example.com" onChange={(e) => updateEmployeeEmail(e.target.value)} /></label><button className="primary-button" disabled={savingEmployee} onClick={() => void saveEmployeeAttendance()}>{savingEmployee ? 'Saving…' : `Save ${employee.name}`}</button></div></div>

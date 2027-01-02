@@ -1,0 +1,1531 @@
+{
+  "formatVersion": 1,
+  "employees": [
+    {
+      "id": "t-jathusan",
+      "name": "T. Jathusan",
+      "hourlyRate": 200.0,
+      "bonus": 0.0
+    },
+    {
+      "id": "vitthushan",
+      "name": "Vitthushan",
+      "hourlyRate": 200.0,
+      "bonus": 0.0
+    },
+    {
+      "id": "chathurya",
+      "name": "Chathurya",
+      "hourlyRate": 200.0,
+      "bonus": 0.0
+    },
+    {
+      "id": "kapilan",
+      "name": "Kapilan",
+      "hourlyRate": 200.0,
+      "bonus": 0.0
+    },
+    {
+      "id": "sandamini",
+      "name": "Sandamini",
+      "hourlyRate": 200.0,
+      "bonus": 0.0
+    },
+    {
+      "id": "r-kokulan",
+      "name": "R. Kokulan",
+      "hourlyRate": 200.0,
+      "bonus": 0.0
+    }
+  ],
+  "attendance": [
+    {
+      "date": "2026-12-01",
+      "employeeId": "t-jathusan",
+      "checkIn": "09:05",
+      "checkOut": "15:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-02",
+      "employeeId": "t-jathusan",
+      "checkIn": "09:00",
+      "checkOut": "16:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-03",
+      "employeeId": "t-jathusan",
+      "checkIn": "09:00",
+      "checkOut": "14:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-04",
+      "employeeId": "t-jathusan",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-05",
+      "employeeId": "t-jathusan",
+      "checkIn": "14:00",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-06",
+      "employeeId": "t-jathusan",
+      "checkIn": "15:30",
+      "checkOut": "22:50",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-07",
+      "employeeId": "t-jathusan",
+      "checkIn": "15:00",
+      "checkOut": "22:50",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-08",
+      "employeeId": "t-jathusan",
+      "checkIn": "09:00",
+      "checkOut": "16:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-09",
+      "employeeId": "t-jathusan",
+      "checkIn": "09:00",
+      "checkOut": "16:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-10",
+      "employeeId": "t-jathusan",
+      "checkIn": "09:00",
+      "checkOut": "16:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-11",
+      "employeeId": "t-jathusan",
+      "checkIn": "18:00",
+      "checkOut": "20:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-12",
+      "employeeId": "t-jathusan",
+      "checkIn": "14:40",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-13",
+      "employeeId": "t-jathusan",
+      "checkIn": "14:30",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-14",
+      "employeeId": "t-jathusan",
+      "checkIn": "14:03",
+      "checkOut": "22:40",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-15",
+      "employeeId": "t-jathusan",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-16",
+      "employeeId": "t-jathusan",
+      "checkIn": "09:10",
+      "checkOut": "18:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-17",
+      "employeeId": "t-jathusan",
+      "checkIn": "15:00",
+      "checkOut": "22:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-18",
+      "employeeId": "t-jathusan",
+      "checkIn": "09:12",
+      "checkOut": "18:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-19",
+      "employeeId": "t-jathusan",
+      "checkIn": "09:07",
+      "checkOut": "17:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-20",
+      "employeeId": "t-jathusan",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-21",
+      "employeeId": "t-jathusan",
+      "checkIn": "09:10",
+      "checkOut": "18:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-22",
+      "employeeId": "t-jathusan",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-23",
+      "employeeId": "t-jathusan",
+      "checkIn": "09:00",
+      "checkOut": "17:10",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-24",
+      "employeeId": "t-jathusan",
+      "checkIn": "09:01",
+      "checkOut": "17:20",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-25",
+      "employeeId": "t-jathusan",
+      "checkIn": "15:00",
+      "checkOut": "19:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-26",
+      "employeeId": "t-jathusan",
+      "checkIn": "14:00",
+      "checkOut": "22:30",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-27",
+      "employeeId": "t-jathusan",
+      "checkIn": "09:00",
+      "checkOut": "16:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-28",
+      "employeeId": "t-jathusan",
+      "checkIn": "09:00",
+      "checkOut": "17:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-29",
+      "employeeId": "t-jathusan",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-30",
+      "employeeId": "t-jathusan",
+      "checkIn": "09:00",
+      "checkOut": "17:22",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-31",
+      "employeeId": "t-jathusan",
+      "checkIn": "09:00",
+      "checkOut": "16:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-01",
+      "employeeId": "vitthushan",
+      "checkIn": "09:00",
+      "checkOut": "18:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-02",
+      "employeeId": "vitthushan",
+      "checkIn": "14:00",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-03",
+      "employeeId": "vitthushan",
+      "checkIn": "09:00",
+      "checkOut": "18:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-04",
+      "employeeId": "vitthushan",
+      "checkIn": "14:00",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-05",
+      "employeeId": "vitthushan",
+      "checkIn": "09:00",
+      "checkOut": "16:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-06",
+      "employeeId": "vitthushan",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-07",
+      "employeeId": "vitthushan",
+      "checkIn": "09:00",
+      "checkOut": "18:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-08",
+      "employeeId": "vitthushan",
+      "checkIn": "14:00",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-09",
+      "employeeId": "vitthushan",
+      "checkIn": "14:00",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-10",
+      "employeeId": "vitthushan",
+      "checkIn": "09:00",
+      "checkOut": "18:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-11",
+      "employeeId": "vitthushan",
+      "checkIn": "09:00",
+      "checkOut": "18:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-12",
+      "employeeId": "vitthushan",
+      "checkIn": "09:00",
+      "checkOut": "16:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-13",
+      "employeeId": "vitthushan",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-14",
+      "employeeId": "vitthushan",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-15",
+      "employeeId": "vitthushan",
+      "checkIn": "15:45",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-16",
+      "employeeId": "vitthushan",
+      "checkIn": "14:00",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-17",
+      "employeeId": "vitthushan",
+      "checkIn": "08:40",
+      "checkOut": "20:00",
+      "leave": false,
+      "overtimeApproved": true
+    },
+    {
+      "date": "2026-12-18",
+      "employeeId": "vitthushan",
+      "checkIn": "09:00",
+      "checkOut": "21:00",
+      "leave": false,
+      "overtimeApproved": true
+    },
+    {
+      "date": "2026-12-19",
+      "employeeId": "vitthushan",
+      "checkIn": "09:00",
+      "checkOut": "18:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-20",
+      "employeeId": "vitthushan",
+      "checkIn": "09:00",
+      "checkOut": "18:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-21",
+      "employeeId": "vitthushan",
+      "checkIn": "09:20",
+      "checkOut": "18:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-22",
+      "employeeId": "vitthushan",
+      "checkIn": "09:00",
+      "checkOut": "18:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-23",
+      "employeeId": "vitthushan",
+      "checkIn": "16:00",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-24",
+      "employeeId": "vitthushan",
+      "checkIn": "15:40",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-25",
+      "employeeId": "vitthushan",
+      "checkIn": "09:00",
+      "checkOut": "18:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-26",
+      "employeeId": "vitthushan",
+      "checkIn": "09:00",
+      "checkOut": "15:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-27",
+      "employeeId": "vitthushan",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-28",
+      "employeeId": "vitthushan",
+      "checkIn": "09:00",
+      "checkOut": "18:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-29",
+      "employeeId": "vitthushan",
+      "checkIn": "14:00",
+      "checkOut": "22:50",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-30",
+      "employeeId": "vitthushan",
+      "checkIn": "14:00",
+      "checkOut": "20:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-31",
+      "employeeId": "vitthushan",
+      "checkIn": "09:00",
+      "checkOut": "18:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-01",
+      "employeeId": "chathurya",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-02",
+      "employeeId": "chathurya",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-03",
+      "employeeId": "chathurya",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-04",
+      "employeeId": "chathurya",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-05",
+      "employeeId": "chathurya",
+      "checkIn": "14:00",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-06",
+      "employeeId": "chathurya",
+      "checkIn": "14:00",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-07",
+      "employeeId": "chathurya",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-08",
+      "employeeId": "chathurya",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-09",
+      "employeeId": "chathurya",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-10",
+      "employeeId": "chathurya",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-11",
+      "employeeId": "chathurya",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-12",
+      "employeeId": "chathurya",
+      "checkIn": "14:00",
+      "checkOut": "17:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-13",
+      "employeeId": "chathurya",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-14",
+      "employeeId": "chathurya",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-15",
+      "employeeId": "chathurya",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-16",
+      "employeeId": "chathurya",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-17",
+      "employeeId": "chathurya",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-18",
+      "employeeId": "chathurya",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-19",
+      "employeeId": "chathurya",
+      "checkIn": "14:00",
+      "checkOut": "22:30",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-20",
+      "employeeId": "chathurya",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-21",
+      "employeeId": "chathurya",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-22",
+      "employeeId": "chathurya",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-23",
+      "employeeId": "chathurya",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-24",
+      "employeeId": "chathurya",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-25",
+      "employeeId": "chathurya",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-26",
+      "employeeId": "chathurya",
+      "checkIn": "14:50",
+      "checkOut": "22:50",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-27",
+      "employeeId": "chathurya",
+      "checkIn": "14:00",
+      "checkOut": "22:50",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-28",
+      "employeeId": "chathurya",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-29",
+      "employeeId": "chathurya",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-30",
+      "employeeId": "chathurya",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-31",
+      "employeeId": "chathurya",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-01",
+      "employeeId": "kapilan",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-02",
+      "employeeId": "kapilan",
+      "checkIn": "14:00",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-03",
+      "employeeId": "kapilan",
+      "checkIn": "14:00",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-04",
+      "employeeId": "kapilan",
+      "checkIn": "14:00",
+      "checkOut": "22:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-05",
+      "employeeId": "kapilan",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-06",
+      "employeeId": "kapilan",
+      "checkIn": "14:00",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-07",
+      "employeeId": "kapilan",
+      "checkIn": "14:00",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-08",
+      "employeeId": "kapilan",
+      "checkIn": "14:00",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-09",
+      "employeeId": "kapilan",
+      "checkIn": "14:00",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-10",
+      "employeeId": "kapilan",
+      "checkIn": "14:30",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-11",
+      "employeeId": "kapilan",
+      "checkIn": "14:00",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-12",
+      "employeeId": "kapilan",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-13",
+      "employeeId": "kapilan",
+      "checkIn": "09:00",
+      "checkOut": "18:25",
+      "leave": false,
+      "overtimeApproved": true
+    },
+    {
+      "date": "2026-12-14",
+      "employeeId": "kapilan",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-15",
+      "employeeId": "kapilan",
+      "checkIn": "14:00",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-16",
+      "employeeId": "kapilan",
+      "checkIn": "14:00",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-17",
+      "employeeId": "kapilan",
+      "checkIn": "16:45",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-18",
+      "employeeId": "kapilan",
+      "checkIn": "14:00",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-19",
+      "employeeId": "kapilan",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-20",
+      "employeeId": "kapilan",
+      "checkIn": "09:00",
+      "checkOut": "18:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-21",
+      "employeeId": "kapilan",
+      "checkIn": "16:00",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-22",
+      "employeeId": "kapilan",
+      "checkIn": "15:15",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-23",
+      "employeeId": "kapilan",
+      "checkIn": "15:00",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-24",
+      "employeeId": "kapilan",
+      "checkIn": "19:00",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-25",
+      "employeeId": "kapilan",
+      "checkIn": "14:00",
+      "checkOut": "15:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-26",
+      "employeeId": "kapilan",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-27",
+      "employeeId": "kapilan",
+      "checkIn": "09:00",
+      "checkOut": "18:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-28",
+      "employeeId": "kapilan",
+      "checkIn": "16:45",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-29",
+      "employeeId": "kapilan",
+      "checkIn": "14:00",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-30",
+      "employeeId": "kapilan",
+      "checkIn": "14:00",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-31",
+      "employeeId": "kapilan",
+      "checkIn": "16:30",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-01",
+      "employeeId": "sandamini",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-02",
+      "employeeId": "sandamini",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-03",
+      "employeeId": "sandamini",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-04",
+      "employeeId": "sandamini",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-05",
+      "employeeId": "sandamini",
+      "checkIn": "14:00",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-06",
+      "employeeId": "sandamini",
+      "checkIn": "09:00",
+      "checkOut": "17:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-07",
+      "employeeId": "sandamini",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-08",
+      "employeeId": "sandamini",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-09",
+      "employeeId": "sandamini",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-10",
+      "employeeId": "sandamini",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-11",
+      "employeeId": "sandamini",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-12",
+      "employeeId": "sandamini",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-13",
+      "employeeId": "sandamini",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-14",
+      "employeeId": "sandamini",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-15",
+      "employeeId": "sandamini",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-16",
+      "employeeId": "sandamini",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-17",
+      "employeeId": "sandamini",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-18",
+      "employeeId": "sandamini",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-19",
+      "employeeId": "sandamini",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-20",
+      "employeeId": "sandamini",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-21",
+      "employeeId": "sandamini",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-22",
+      "employeeId": "sandamini",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-23",
+      "employeeId": "sandamini",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-24",
+      "employeeId": "sandamini",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-25",
+      "employeeId": "sandamini",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-26",
+      "employeeId": "sandamini",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-27",
+      "employeeId": "sandamini",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-28",
+      "employeeId": "sandamini",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-29",
+      "employeeId": "sandamini",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-30",
+      "employeeId": "sandamini",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-31",
+      "employeeId": "sandamini",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-01",
+      "employeeId": "r-kokulan",
+      "checkIn": "18:00",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-02",
+      "employeeId": "r-kokulan",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-03",
+      "employeeId": "r-kokulan",
+      "checkIn": "18:00",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-04",
+      "employeeId": "r-kokulan",
+      "checkIn": "09:00",
+      "checkOut": "18:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-05",
+      "employeeId": "r-kokulan",
+      "checkIn": "09:00",
+      "checkOut": "15:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-06",
+      "employeeId": "r-kokulan",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-07",
+      "employeeId": "r-kokulan",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-08",
+      "employeeId": "r-kokulan",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-09",
+      "employeeId": "r-kokulan",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-10",
+      "employeeId": "r-kokulan",
+      "checkIn": "14:00",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-11",
+      "employeeId": "r-kokulan",
+      "checkIn": "09:00",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": true
+    },
+    {
+      "date": "2026-12-12",
+      "employeeId": "r-kokulan",
+      "checkIn": "09:00",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": true
+    },
+    {
+      "date": "2026-12-13",
+      "employeeId": "r-kokulan",
+      "checkIn": "09:00",
+      "checkOut": "18:25",
+      "leave": false,
+      "overtimeApproved": true
+    },
+    {
+      "date": "2026-12-14",
+      "employeeId": "r-kokulan",
+      "checkIn": "09:00",
+      "checkOut": "18:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-15",
+      "employeeId": "r-kokulan",
+      "checkIn": "09:00",
+      "checkOut": "16:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-16",
+      "employeeId": "r-kokulan",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-17",
+      "employeeId": "r-kokulan",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-18",
+      "employeeId": "r-kokulan",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-19",
+      "employeeId": "r-kokulan",
+      "checkIn": "14:30",
+      "checkOut": "22:50",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-20",
+      "employeeId": "r-kokulan",
+      "checkIn": "14:00",
+      "checkOut": "22:50",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-21",
+      "employeeId": "r-kokulan",
+      "checkIn": "14:00",
+      "checkOut": "22:45",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-22",
+      "employeeId": "r-kokulan",
+      "checkIn": "14:00",
+      "checkOut": "18:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-23",
+      "employeeId": "r-kokulan",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-24",
+      "employeeId": "r-kokulan",
+      "checkIn": "09:00",
+      "checkOut": "18:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-25",
+      "employeeId": "r-kokulan",
+      "checkIn": "09:00",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": true
+    },
+    {
+      "date": "2026-12-26",
+      "employeeId": "r-kokulan",
+      "checkIn": "09:00",
+      "checkOut": "18:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-27",
+      "employeeId": "r-kokulan",
+      "checkIn": "14:00",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-28",
+      "employeeId": "r-kokulan",
+      "checkIn": "14:00",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-29",
+      "employeeId": "r-kokulan",
+      "checkIn": "09:00",
+      "checkOut": "18:00",
+      "leave": false,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-30",
+      "employeeId": "r-kokulan",
+      "checkIn": "",
+      "checkOut": "",
+      "leave": true,
+      "overtimeApproved": false
+    },
+    {
+      "date": "2026-12-31",
+      "employeeId": "r-kokulan",
+      "checkIn": "14:00",
+      "checkOut": "23:00",
+      "leave": false,
+      "overtimeApproved": false
+    }
+  ]
+}
