@@ -1,6 +1,7 @@
 import { timingSafeEqual } from 'node:crypto';
 import nodemailer from 'nodemailer';
 import { NextResponse } from 'next/server';
+import { hasValidRequestOrigin } from '@/lib/request-origin';
 
 export const runtime = 'nodejs';
 
@@ -18,12 +19,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Gmail sending is not configured. Add the payroll email settings to .env.local.' }, { status: 503 });
   }
 
-  const origin = request.headers.get('origin');
-  if (origin) {
-    try {
-      if (new URL(origin).origin !== new URL(request.url).origin) return NextResponse.json({ error: 'Request origin was rejected.' }, { status: 403 });
-    } catch { return NextResponse.json({ error: 'Request origin was rejected.' }, { status: 403 }); }
-  }
+  if (!hasValidRequestOrigin(request)) return NextResponse.json({ error: 'Request origin was rejected.' }, { status: 403 });
 
   let body: unknown;
   try { body = await request.json(); }

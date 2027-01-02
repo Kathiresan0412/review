@@ -1,6 +1,7 @@
 import { timingSafeEqual } from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { payrollCollection } from '@/lib/payroll-db';
+import { hasValidRequestOrigin } from '@/lib/request-origin';
 
 export const runtime = 'nodejs';
 
@@ -11,15 +12,8 @@ function validPin(pin: unknown) {
   return actualBytes.length === expectedBytes.length && timingSafeEqual(actualBytes, expectedBytes);
 }
 
-function validOrigin(request: Request) {
-  const origin = request.headers.get('origin');
-  if (!origin) return true;
-  try { return new URL(origin).origin === new URL(request.url).origin; }
-  catch { return false; }
-}
-
 export async function POST(request: Request) {
-  if (!validOrigin(request)) return NextResponse.json({ error: 'Request origin was rejected.' }, { status: 403 });
+  if (!hasValidRequestOrigin(request)) return NextResponse.json({ error: 'Request origin was rejected.' }, { status: 403 });
   let body: Record<string, unknown>;
   try { body = await request.json(); }
   catch { return NextResponse.json({ error: 'Invalid request.' }, { status: 400 }); }

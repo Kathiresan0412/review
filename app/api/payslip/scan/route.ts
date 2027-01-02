@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { hasValidRequestOrigin } from '@/lib/request-origin';
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
@@ -6,13 +7,9 @@ export const maxDuration = 60;
 type ScanRow = { employee: string; date: string; checkIn: string; checkOut: string; leave: boolean; confidence: 'high' | 'medium' | 'low'; note: string };
 
 export async function POST(request: Request) {
-  const apiKey = process.env.OPENAI_API_KEY;
-  if (!apiKey) return NextResponse.json({ error: 'Add OPENAI_API_KEY to .env.local to scan handwritten attendance images.' }, { status: 503 });
-  const origin = request.headers.get('origin');
-  if (origin) {
-    try { if (new URL(origin).origin !== new URL(request.url).origin) return NextResponse.json({ error: 'Request origin was rejected.' }, { status: 403 }); }
-    catch { return NextResponse.json({ error: 'Request origin was rejected.' }, { status: 403 }); }
-  }
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) return NextResponse.json({ error: 'Add GEMINI_API_KEY to .env.local to scan handwritten attendance images.' }, { status: 503 });
+  if (!hasValidRequestOrigin(request)) return NextResponse.json({ error: 'Request origin was rejected.' }, { status: 403 });
 
   try {
     const form = await request.formData();
@@ -23,33 +20,35 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Use JPEG, PNG, or WebP images up to 3 MB each and 4 MB total.' }, { status: 400 });
     }
 
-    const content: Array<Record<string, unknown>> = [{
-      type: 'input_text',
-      text: `Read these rotated or upright photos of handwritten weekly staff attendance sheets for pay period ${month}. Return only JSON: {"rows":[{"employee":"full handwritten name","date":"YYYY-MM-DD","checkIn":"HH:mm or empty","checkOut":"HH:mm or empty","leave":true or false,"confidence":"high|medium|low","note":"short reason when uncertain"}]}. Extract only dates within ${month}, even if the sheet also shows dates in another month. Each employee has a row and each date is a column. A clearly crossed-out day with no usable times is leave=true. Do not invent or guess a time: leave it empty and set low confidence with a note. Ignore blank cells, totals, and crossed-out values. Include an attendance row only when at least one time is readable or the day is clearly marked leave. Convert 12-hour AM/PM handwriting to 24-hour HH:mm. Preserve the name as written. Do not calculate hours.`,
+    const parts: Array<Record<string, unknown>> = [{
+      text: `Read these rotated or upright photos of handwritten weekly staff attendance sheets for pay period ${month}. Return JSON with a rows array. Each row has employee (full handwritten name), date (YYYY-MM-DD), checkIn (HH:mm or empty), checkOut (HH:mm or empty), leave (boolean), confidence (high, medium, or low), and note (short reason when uncertain). Extract only dates within ${month}, even if the sheet also shows dates in another month. Each employee has a row and each date is a column. A clearly crossed-out day with no usable times is leave=true. Do not invent or guess a time: leave it empty and set low confidence with a note. Ignore blank cells, totals, and crossed-out values. Include an attendance row only when at least one time is readable or the day is clearly marked leave. Convert 12-hour AM/PM handwriting to 24-hour HH:mm. Preserve the name as written. Do not calculate hours.`,
     }];
     for (const file of files) {
       const bytes = Buffer.from(await file.arrayBuffer());
-      content.push({ type: 'input_image', image_url: `data:${file.type};base64,${bytes.toString('base64')}`, detail: 'original' });
+      parts.push({ inline_data: { mime_type: file.type, data: bytes.toString('base64') } });
     }
-    const response = await fetch('https://api.openai.com/v1/responses', {
-      method: 'POST', headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+    const model = process.env.GEMINI_VISION_MODEL || 'gemini-3.5-flash-lite';
+    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+      method: 'POST', headers: { 'x-goog-api-key': apiKey, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: process.env.OPENAI_VISION_MODEL || 'gpt-4.1-mini', store: false,
-        input: [{ role: 'user', content }],
-        text: { format: { type: 'json_schema', name: 'attendance_scan', strict: true, schema: {
-          type: 'object', additionalProperties: false, required: ['rows'], properties: {
-            rows: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['employee', 'date', 'checkIn', 'checkOut', 'leave', 'confidence', 'note'], properties: {
+        contents: [{ role: 'user', parts }],
+        generationConfig: { responseMimeType: 'application/json', responseJsonSchema: {
+          type: 'object', required: ['rows'], properties: {
+            rows: { type: 'array', items: { type: 'object', required: ['employee', 'date', 'checkIn', 'checkOut', 'leave', 'confidence', 'note'], properties: {
               employee: { type: 'string' }, date: { type: 'string' }, checkIn: { type: 'string' }, checkOut: { type: 'string' },
               leave: { type: 'boolean' }, confidence: { type: 'string', enum: ['high', 'medium', 'low'] }, note: { type: 'string' },
             } } },
           },
-        } } },
+        } },
       }),
       signal: AbortSignal.timeout(55_000),
     });
-    const result = await response.json() as { output?: Array<{ content?: Array<{ type?: string; text?: string }> }>; error?: { message?: string } };
-    if (!response.ok) return NextResponse.json({ error: result.error?.message || 'Image scan failed.' }, { status: 502 });
-    const text = result.output?.flatMap((item) => item.content || []).find((part) => part.type === 'output_text')?.text;
+    const result = await response.json() as {
+      candidates?: Array<{ content?: { parts?: Array<{ text?: string }> }; finishReason?: string }>;
+      error?: { message?: string };
+    };
+    if (!response.ok) return NextResponse.json({ error: result.error?.message || 'Gemini image scan failed.' }, { status: 502 });
+    const text = result.candidates?.[0]?.content?.parts?.map((part) => part.text || '').join('').trim();
     if (!text) return NextResponse.json({ error: 'The vision service returned no attendance rows.' }, { status: 502 });
     const parsed = JSON.parse(text) as { rows?: ScanRow[] };
     const rows = Array.isArray(parsed.rows) ? parsed.rows.filter((row) =>

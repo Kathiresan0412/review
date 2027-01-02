@@ -38,9 +38,9 @@ The camera requires HTTPS on a deployed site (localhost is also treated as secur
 
 ## Payroll storage and image import
 
-The payslip page can save monthly attendance per employee in MongoDB Atlas and scan handwritten attendance photos into an editable review draft. Configure `MONGODB_URI`, `MONGODB_DB`, `OPENAI_API_KEY`, and `PAYROLL_SEND_PIN` in `.env.local` for local development and in Vercel Project Settings for deployment. See [payroll email and storage setup](docs/payroll-email-setup.md). Keep all credentials server-side.
+The payslip page can save monthly attendance per employee in MongoDB Atlas and scan handwritten attendance photos into an editable review draft. Configure `MONGODB_URI`, `MONGODB_DB`, `GEMINI_API_KEY`, and `PAYROLL_SEND_PIN` in `.env.local` for local development and in Vercel Project Settings for deployment. See [payroll email and storage setup](docs/payroll-email-setup.md). Keep all credentials server-side.
 
-Scanned photos are sent to the configured OpenAI vision model for extraction and are not stored in MongoDB. Review the extracted names, dates, times, and leave marks before importing. Use the payroll PIN to load or save employee-month records.
+Scanned photos are sent to the configured Gemini vision model for extraction and are not stored in MongoDB. Review the extracted names, dates, times, and leave marks before importing. Use the payroll PIN to load or save employee-month records.
 
 ## Notes
 
