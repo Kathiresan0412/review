@@ -18,6 +18,7 @@ export async function POST(request: Request) {
   try { body = await request.json(); }
   catch { return NextResponse.json({ error: 'Invalid request.' }, { status: 400 }); }
   if (!validPin(body.pin)) return NextResponse.json({ error: 'The payroll PIN is incorrect.' }, { status: 401 });
+  if (body.action === 'verify') return NextResponse.json({ verified: true });
   if (!process.env.MONGODB_URI) return NextResponse.json({ error: 'Add MONGODB_URI to the server environment to enable saved payroll.' }, { status: 503 });
 
   try {
