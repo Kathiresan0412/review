@@ -5,7 +5,7 @@ import Image from 'next/image';
 
 type Employee = { id: string; name: string; rate: number; bonus: number; email?: string; }
 type Shift = { in: string; out: string; leave?: boolean; overtimeApproved?: boolean; }
-type Attendance = Record<string, Record<string, Shift>>;
+type Attendance = Record<string, Record<string, Record<string, Shift>>>;
 type ReferenceImage = { id: string; name: string; url: string; month: string };
 
 const initialEmployees: Employee[] = [
