@@ -46,7 +46,7 @@ export async function POST(request: Request) {
     }
     await collection.updateOne(
       { _id: `${month}:${person.id}` },
-      { $set: { month, employee: { id: person.id, name: person.name.trim(), email: typeof person.email === 'string' ? person.email.trim() : '', rate: Math.max(0, Number(person.rate) || 0), bonus: Math.max(0, Number(person.bonus) || 0) }, shifts, updatedAt: new Date() } },
+      { $set: { month, employee: { id: person.id, name: person.name.trim(), email: typeof person.email === 'string' ? person.email.trim() : '', rate: Math.max(0, Number(person.rate) || 0), overtimeRate: person.overtimeRate == null ? Math.max(0, Number(person.rate) || 0) * 0.5 : Math.max(0, Number(person.overtimeRate) || 0), bonus: Math.max(0, Number(person.bonus) || 0) }, shifts, updatedAt: new Date() } },
       { upsert: true },
     );
     return NextResponse.json({ saved: true });
